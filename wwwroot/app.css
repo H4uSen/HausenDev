@@ -1,0 +1,48 @@
+:root {
+    --bg: #f3efe7;
+    --ink: #1a1a1a;
+    --accent: #d9481c;
+    --line: rgba(26, 26, 26, .12);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1:focus { outline: none; }
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: .7rem 1.25rem;
+    background: var(--ink);
+    color: var(--bg);
+    }
+
+    #blazor-error-ui .reload { color: var(--accent); }
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: .75rem;
+        top: .5rem;
+    }
+
+.blazor-error-boundary {
+    padding: 1rem;
+    background: #b32121;
+    color: white;
+}
+
+    .blazor-error-boundary::after { content: "Ha ocurrido un error."; }

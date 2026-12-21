@@ -1,0 +1,7 @@
+﻿services:
+  hausendev:
+    image: hausendev
+    build:
+      context: .
+      dockerfile: Dockerfile
+

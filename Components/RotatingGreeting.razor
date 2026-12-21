@@ -1,0 +1,68 @@
+@implements IDisposable
+
+<div class="greeting" @key="_index">
+    <h1 class="hola @(Current.Latin ? "" : "non-latin")" lang="@Current.Code">@Current.Word<span>.</span></h1>
+    <p class="lang">@Current.Language</p>
+    <div class="meta">
+        <span>@((_index + 1).ToString("00")) / @Greetings.Length.ToString("00")</span>
+        <span class="progress"><span></span></span>
+        <span>@Current.Code.ToUpperInvariant()</span>
+    </div>
+</div>
+
+@code {
+    private record Greeting(string Word, string Language, string Code, bool Latin = true);
+
+    private static readonly Greeting[] Greetings =
+    [
+        new("Hola", "Español", "es"),
+        new("Hello", "English", "en"),
+        new("Bonjour", "Français", "fr"),
+        new("Ciao", "Italiano", "it"),
+        new("Olá", "Português", "pt"),
+        new("Hallo", "Deutsch", "de"),
+        new("Hej", "Svenska", "sv"),
+        new("Cześć", "Polski", "pl"),
+        new("Merhaba", "Türkçe", "tr"),
+        new("Γεια σου", "Ελληνικά", "el", false),
+        new("Привет", "Русский", "ru", false),
+        new("שלום", "עברית", "he", false),
+        new("مرحبا", "العربية", "ar", false),
+        new("नमस्ते", "हिन्दी", "hi", false),
+        new("こんにちは", "日本語", "ja", false),
+        new("안녕하세요", "한국어", "ko", false),
+        new("你好", "中文", "zh", false),
+        new("Xin chào", "Tiếng Việt", "vi"),
+        new("Jambo", "Kiswahili", "sw"),
+        new("Aloha", "ʻŌlelo Hawaiʻi", "haw"),
+    ];
+
+    private int _index;
+    private Greeting Current => Greetings[_index];
+    private readonly CancellationTokenSource _cts = new();
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender) _ = RotateAsync();
+    }
+
+    private async Task RotateAsync()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(5));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(_cts.Token))
+            {
+                _index = (_index + 1) % Greetings.Length;
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    public void Dispose()
+    {
+        _cts.Cancel();
+        _cts.Dispose();
+    }
+}

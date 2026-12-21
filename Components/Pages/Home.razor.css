@@ -1,0 +1,98 @@
+.hero {
+    position: relative;
+    width: min(1100px, 100%);
+    height: min(640px, calc(100vh - 8rem));
+    display: grid;
+    place-items: center;
+}
+
+.deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Cruz de líneas finas */
+.line { position: absolute; background: var(--line); }
+.line-h { left: 0; right: 0; top: 50%; height: 1px; }
+.line-v { top: 0; bottom: 0; left: 50%; width: 1px; }
+
+/* Círculos */
+.ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(520px, 78vw);
+    aspect-ratio: 1;
+    border: 1px solid rgba(26, 26, 26, .25);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.ring-dashed {
+    width: min(600px, 90vw);
+    border: 1px dashed rgba(26, 26, 26, .2);
+    animation: spin 60s linear infinite;
+}
+
+/* Figuras sólidas */
+.dot-accent {
+    position: absolute;
+    top: 14%;
+    right: 22%;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.square {
+    position: absolute;
+    bottom: 16%;
+    left: 18%;
+    width: 16px;
+    height: 16px;
+    background: var(--ink);
+    transform: rotate(12deg);
+}
+
+.triangle {
+    position: absolute;
+    top: 20%;
+    left: 14%;
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-bottom: 24px solid var(--accent);
+    transform: rotate(-14deg);
+}
+
+.plus {
+    position: absolute;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: rgba(26, 26, 26, .45);
+}
+.plus-1 { bottom: 22%; right: 14%; }
+.plus-2 { top: 8%; left: 40%; }
+
+/* Marcas de esquina */
+.corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 0 solid var(--ink);
+}
+.tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ring-dashed { animation: none; }
+}

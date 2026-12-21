@@ -1,0 +1,27 @@
+.topbar {
+    display: flex;
+    align-items: center;
+    height: 4rem;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: .02em;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+    .brand span {
+        color: var(--accent);
+    }
+
+.stage {
+    min-height: calc(100vh - 4rem);
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+}
