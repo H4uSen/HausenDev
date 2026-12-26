@@ -19,9 +19,22 @@
         color: var(--accent);
     }
 
-.stage {
+.shell {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
     min-height: calc(100vh - 4rem);
+}
+
+.stage {
+    min-width: 0;
     display: grid;
     place-items: center;
     padding: 2rem 1rem;
+}
+
+@media (max-width: 920px) {
+    .shell {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
 }

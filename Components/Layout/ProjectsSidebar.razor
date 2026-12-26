@@ -1,0 +1,26 @@
+<aside class="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Proyectos</h2>
+    <nav aria-labelledby="projects-title">
+        <ul>
+            @foreach (var project in Projects)
+            {
+                <li>
+                    <a class="project" href="@project.Url" target="_blank" rel="noopener">
+                        <span class="name">@project.Name <span class="arrow" aria-hidden="true">↗</span></span>
+                        <span class="description">@project.Description</span>
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+</aside>
+
+@code {
+    private record Project(string Name, string Description, string Url);
+
+    // Solo proyectos públicos. Para añadir otro, agrega una línea aquí.
+    private static readonly Project[] Projects =
+    [
+        new("AutomatiSAR", "Comprueba facturas ante el SAR de Honduras", "https://sar.hausen.dev"),
+    ];
+}
